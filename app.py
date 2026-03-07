@@ -4,6 +4,7 @@ app = Flask(__name__)
 app.secret_key = "voting_secret"
 
 
+
 # ---------------- CONSTITUENCY LIST ----------------
 constituencies = [
 "Gummidipoondi","Ponneri (SC)","Tiruttani","Thiruvallur","Poonamallee (SC)",
@@ -327,7 +328,9 @@ def logout():
     session.pop("admin", None)
     return redirect("/home")
 
-
+@app.route("/")
+def home():
+    return "Online Voting System is Running"
 # ---------------- RUN ----------------
 
 if __name__ == "__main__":
